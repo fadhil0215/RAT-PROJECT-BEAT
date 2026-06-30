@@ -9,6 +9,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBackIosNew
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.*
+import androidx.compose.foundation.clickable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -142,13 +147,15 @@ fun ScreenTimeScreen(navController: NavController) {
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text("App Activity", style = MaterialTheme.typography.titleLarge)
-                            Text("View All", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium)
+                            TextButton(onClick = { }) {
+                                Text("View All", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium)
+                            }
                         }
-                        Divider()
+                        HorizontalDivider()
                         AppActivityItem("TikTok", "Social", "1h 45m", "Limit: 2h", isError = true)
-                        Divider()
+                        HorizontalDivider()
                         AppActivityItem("Roblox", "Games", "1h 10m", "Limit: 1h 30m")
-                        Divider()
+                        HorizontalDivider()
                         AppActivityItem("Duolingo", "Education", "45m", "No Limit")
                     }
                 }
@@ -185,7 +192,7 @@ fun CategoryProgress(name: String, time: String, color: Color, progress: Float) 
 @Composable
 fun AppActivityItem(name: String, category: String, time: String, limit: String, isError: Boolean = false) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(16.dp),
+        modifier = Modifier.fillMaxWidth().clickable { }.padding(16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Surface(
@@ -211,6 +218,7 @@ fun AppActivityItem(name: String, category: String, time: String, limit: String,
 
 @Composable
 fun SegmentedButton(options: List<String>) {
+    var selectedIndex by remember { mutableStateOf(0) }
     Surface(
         shape = RoundedCornerShape(24.dp),
         color = MaterialTheme.colorScheme.surfaceVariant,
@@ -218,11 +226,13 @@ fun SegmentedButton(options: List<String>) {
     ) {
         Row {
             options.forEachIndexed { index, text ->
-                val isSelected = index == 0
+                val isSelected = index == selectedIndex
                 Surface(
+                    onClick = { selectedIndex = index },
                     shape = RoundedCornerShape(24.dp),
                     color = if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent,
-                    modifier = Modifier.padding(4.dp)
+                    modifier = Modifier
+                        .padding(4.dp)
                 ) {
                     Text(
                         text = text,

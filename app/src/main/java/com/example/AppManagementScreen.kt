@@ -59,14 +59,15 @@ fun AppManagementScreen(navController: NavController) {
                     )
                 )
                 Spacer(modifier = Modifier.height(16.dp))
+                var selectedFilter by remember { mutableStateOf("All Apps") }
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    FilterChip(selected = true, onClick = { }, label = { Text("All Apps") })
-                    FilterChip(selected = false, onClick = { }, label = { Text("Blocked") })
-                    FilterChip(selected = false, onClick = { }, label = { Text("Allowed") })
-                    FilterChip(selected = false, onClick = { }, label = { Text("Time Limits") })
+                    FilterChip(selected = selectedFilter == "All Apps", onClick = { selectedFilter = "All Apps" }, label = { Text("All Apps") })
+                    FilterChip(selected = selectedFilter == "Blocked", onClick = { selectedFilter = "Blocked" }, label = { Text("Blocked") })
+                    FilterChip(selected = selectedFilter == "Allowed", onClick = { selectedFilter = "Allowed" }, label = { Text("Allowed") })
+                    FilterChip(selected = selectedFilter == "Time Limits", onClick = { selectedFilter = "Time Limits" }, label = { Text("Time Limits") })
                 }
             }
             
@@ -152,7 +153,7 @@ fun AppManagementCard(
                 )
             }
             if (limit != null) {
-                Divider(modifier = Modifier.padding(vertical = 16.dp))
+                HorizontalDivider(modifier = Modifier.padding(vertical = 16.dp))
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween,

@@ -7,6 +7,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ScreenShare
 import androidx.compose.material.icons.filled.ArrowForwardIos
 import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.ChevronRight
@@ -14,7 +15,6 @@ import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.LockClock
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.ScreenShare
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.outlined.Block
 import androidx.compose.material.icons.outlined.Timer
@@ -84,6 +84,7 @@ fun DashboardScreen(navController: NavController) {
         ) {
             item {
                 Surface(
+                    onClick = { },
                     shape = RoundedCornerShape(16.dp),
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
                     modifier = Modifier.fillMaxWidth()
@@ -98,6 +99,7 @@ fun DashboardScreen(navController: NavController) {
             }
             item {
                 Surface(
+                    onClick = { },
                     shape = RoundedCornerShape(16.dp),
                     color = MaterialTheme.colorScheme.surfaceVariant,
                     modifier = Modifier.fillMaxWidth()
@@ -116,7 +118,7 @@ fun DashboardScreen(navController: NavController) {
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     ToolButton("Remote\nCamera", Icons.Filled.CameraAlt)
-                    ToolButton("Screen\nMirroring", Icons.Filled.ScreenShare)
+                    ToolButton("Screen\nMirroring", Icons.AutoMirrored.Filled.ScreenShare)
                     ToolButton("One-Way\nAudio", Icons.Filled.Headphones)
                 }
             }
@@ -151,8 +153,9 @@ fun DashboardScreen(navController: NavController) {
 }
 
 @Composable
-fun ToolButton(label: String, icon: ImageVector) {
+fun ToolButton(label: String, icon: ImageVector, onClick: () -> Unit = {}) {
     Surface(
+        onClick = onClick,
         shape = RoundedCornerShape(16.dp),
         color = MaterialTheme.colorScheme.surfaceContainer,
         modifier = Modifier
@@ -180,11 +183,11 @@ fun ToolButton(label: String, icon: ImageVector) {
 @Composable
 fun ActionCard(title: String, icon: ImageVector, badge: String? = null, onClick: () -> Unit) {
     Surface(
+        onClick = onClick,
         shape = RoundedCornerShape(12.dp),
         color = MaterialTheme.colorScheme.surfaceContainer,
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick)
     ) {
         Row(
             modifier = Modifier.padding(16.dp),

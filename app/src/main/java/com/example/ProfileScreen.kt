@@ -1,5 +1,6 @@
 package com.example
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
@@ -30,7 +31,7 @@ fun ProfileScreen() {
                 Spacer(modifier = Modifier.height(32.dp))
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth().clickable { }
                 ) {
                     Surface(
                         shape = CircleShape,
@@ -57,13 +58,13 @@ fun ProfileScreen() {
                 ) {
                     Column {
                         ProfileSettingsItem("My Subscription", "Your subscription has expired", Icons.Outlined.AddBox, value = "Subscription Plan", hasError = true)
-                        Divider(modifier = Modifier.padding(horizontal = 16.dp))
+                        HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
                         ProfileSettingsItem("Family Members", icon = Icons.Outlined.Group, isPro = true)
-                        Divider(modifier = Modifier.padding(horizontal = 16.dp))
+                        HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
                         ProfileSettingsItem("Email Subscription", icon = Icons.Outlined.Email, isPro = true)
-                        Divider(modifier = Modifier.padding(horizontal = 16.dp))
+                        HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
                         ProfileSettingsItem("Child Devices", icon = Icons.Outlined.Devices, value = "1")
-                        Divider(modifier = Modifier.padding(horizontal = 16.dp))
+                        HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
                         ProfileSettingsItem("Admin Code", icon = Icons.Outlined.Lock)
                     }
                 }
@@ -75,11 +76,11 @@ fun ProfileScreen() {
                 ) {
                     Column {
                         ProfileSettingsItem("Clear Cache", icon = Icons.Outlined.CleaningServices)
-                        Divider(modifier = Modifier.padding(horizontal = 16.dp))
+                        HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
                         ProfileSettingsItem("Invite Friends", icon = Icons.Outlined.Email)
-                        Divider(modifier = Modifier.padding(horizontal = 16.dp))
+                        HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
                         ProfileSettingsItem("Rate Us", icon = Icons.Outlined.StarRate)
-                        Divider(modifier = Modifier.padding(horizontal = 16.dp))
+                        HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
                         ProfileSettingsItem("About Us", icon = Icons.Outlined.Info, value = "Version 2.7")
                     }
                 }
@@ -109,11 +110,13 @@ fun ProfileSettingsItem(
     icon: ImageVector,
     value: String? = null,
     isPro: Boolean = false,
-    hasError: Boolean = false
+    hasError: Boolean = false,
+    onClick: () -> Unit = {}
 ) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .clickable(onClick = onClick)
             .padding(16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
