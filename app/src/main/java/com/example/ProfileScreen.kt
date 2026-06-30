@@ -15,10 +15,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ProfileScreen() {
+fun ProfileScreen(navController: NavController) {
     Scaffold { padding ->
         LazyColumn(
             modifier = Modifier
@@ -31,7 +32,7 @@ fun ProfileScreen() {
                 Spacer(modifier = Modifier.height(32.dp))
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.fillMaxWidth().clickable { }
+                    modifier = Modifier.fillMaxWidth().clickable { navController.navigate("generic_detail/Profile Details") }
                 ) {
                     Surface(
                         shape = CircleShape,
@@ -45,7 +46,7 @@ fun ProfileScreen() {
                         Text("pacar anis", style = MaterialTheme.typography.titleLarge)
                         Text("akundiscord4730@gmail.com", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    IconButton(onClick = { }) {
+                    IconButton(onClick = { navController.navigate("generic_detail/Profile Details") }) {
                         Icon(Icons.Filled.ChevronRight, contentDescription = null)
                     }
                 }
@@ -57,15 +58,15 @@ fun ProfileScreen() {
                     color = MaterialTheme.colorScheme.surfaceContainer
                 ) {
                     Column {
-                        ProfileSettingsItem("My Subscription", "Your subscription has expired", Icons.Outlined.AddBox, value = "Subscription Plan", hasError = true)
+                        ProfileSettingsItem("My Subscription", "Your subscription has expired", Icons.Outlined.AddBox, value = "Subscription Plan", hasError = true) { navController.navigate("generic_detail/My Subscription") }
                         HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
-                        ProfileSettingsItem("Family Members", icon = Icons.Outlined.Group, isPro = true)
+                        ProfileSettingsItem("Family Members", icon = Icons.Outlined.Group, isPro = true) { navController.navigate("generic_detail/Family Members") }
                         HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
-                        ProfileSettingsItem("Email Subscription", icon = Icons.Outlined.Email, isPro = true)
+                        ProfileSettingsItem("Email Subscription", icon = Icons.Outlined.Email, isPro = true) { navController.navigate("generic_detail/Email Subscription") }
                         HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
-                        ProfileSettingsItem("Child Devices", icon = Icons.Outlined.Devices, value = "1")
+                        ProfileSettingsItem("Child Devices", icon = Icons.Outlined.Devices, value = "1") { navController.navigate("generic_detail/Child Devices") }
                         HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
-                        ProfileSettingsItem("Admin Code", icon = Icons.Outlined.Lock)
+                        ProfileSettingsItem("Admin Code", icon = Icons.Outlined.Lock) { navController.navigate("generic_detail/Admin Code") }
                     }
                 }
             }
@@ -75,19 +76,19 @@ fun ProfileScreen() {
                     color = MaterialTheme.colorScheme.surfaceContainer
                 ) {
                     Column {
-                        ProfileSettingsItem("Clear Cache", icon = Icons.Outlined.CleaningServices)
+                        ProfileSettingsItem("Clear Cache", icon = Icons.Outlined.CleaningServices) { navController.navigate("generic_detail/Clear Cache") }
                         HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
-                        ProfileSettingsItem("Invite Friends", icon = Icons.Outlined.Email)
+                        ProfileSettingsItem("Invite Friends", icon = Icons.Outlined.Email) { navController.navigate("generic_detail/Invite Friends") }
                         HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
-                        ProfileSettingsItem("Rate Us", icon = Icons.Outlined.StarRate)
+                        ProfileSettingsItem("Rate Us", icon = Icons.Outlined.StarRate) { navController.navigate("generic_detail/Rate Us") }
                         HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
-                        ProfileSettingsItem("About Us", icon = Icons.Outlined.Info, value = "Version 2.7")
+                        ProfileSettingsItem("About Us", icon = Icons.Outlined.Info, value = "Version 2.7") { navController.navigate("generic_detail/About Us") }
                     }
                 }
             }
             item {
                 Button(
-                    onClick = { },
+                    onClick = { navController.navigate("login") { popUpTo(0) } },
                     modifier = Modifier.fillMaxWidth().height(56.dp),
                     shape = RoundedCornerShape(16.dp),
                     colors = ButtonDefaults.buttonColors(

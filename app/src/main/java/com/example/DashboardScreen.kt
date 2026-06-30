@@ -68,7 +68,7 @@ fun DashboardScreen(navController: NavController) {
                     }
                 },
                 actions = {
-                    IconButton(onClick = { }) {
+                    IconButton(onClick = { navController.navigate("notifications") }) {
                         Icon(Icons.Outlined.Notifications, contentDescription = "Notifications")
                     }
                 }
@@ -84,7 +84,7 @@ fun DashboardScreen(navController: NavController) {
         ) {
             item {
                 Surface(
-                    onClick = { },
+                    onClick = { navController.navigate("generic_detail/Subscription") },
                     shape = RoundedCornerShape(16.dp),
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
                     modifier = Modifier.fillMaxWidth()
@@ -99,7 +99,7 @@ fun DashboardScreen(navController: NavController) {
             }
             item {
                 Surface(
-                    onClick = { },
+                    onClick = { navController.navigate("generic_detail/Activity") },
                     shape = RoundedCornerShape(16.dp),
                     color = MaterialTheme.colorScheme.surfaceVariant,
                     modifier = Modifier.fillMaxWidth()
@@ -117,20 +117,20 @@ fun DashboardScreen(navController: NavController) {
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    ToolButton("Remote\nCamera", Icons.Filled.CameraAlt)
-                    ToolButton("Screen\nMirroring", Icons.AutoMirrored.Filled.ScreenShare)
-                    ToolButton("One-Way\nAudio", Icons.Filled.Headphones)
+                    ToolButton("Remote\nCamera", Icons.Filled.CameraAlt) { navController.navigate("remote_camera") }
+                    ToolButton("Screen\nMirroring", Icons.AutoMirrored.Filled.ScreenShare) { navController.navigate("generic_detail/Screen Mirroring") }
+                    ToolButton("One-Way\nAudio", Icons.Filled.Headphones) { navController.navigate("generic_detail/One-Way Audio") }
                 }
             }
             item {
-                ActionCard("Luminous Kids Update Ready", Icons.Filled.Notifications) {}
+                ActionCard("Luminous Kids Update Ready", Icons.Filled.Notifications) { navController.navigate("generic_detail/Luminous Kids Update Ready") }
                 Spacer(modifier = Modifier.height(8.dp))
-                ActionCard("Permissions not granted", Icons.Filled.Warning, badge = "3") {}
+                ActionCard("Permissions not granted", Icons.Filled.Warning, badge = "3") { navController.navigate("device_permissions") }
             }
             item {
                 SectionHeader("Screen Time & Apps", "Plan")
                 SettingsList {
-                    SettingsItem("Instant Block", Icons.Outlined.Block, isPro = true)
+                    SettingsItem("Instant Block", Icons.Outlined.Block, isPro = true) { navController.navigate("generic_detail/Instant Block") }
                     SettingsItem("Downtime", Icons.Outlined.Timer, isPro = true) {
                         navController.navigate("screen_time")
                     }
@@ -142,9 +142,9 @@ fun DashboardScreen(navController: NavController) {
             item {
                 SectionHeader("Content Security")
                 SettingsList {
-                    SettingsItem("Notification Monitoring", Icons.Outlined.Notifications, isPro = true)
-                    SettingsItem("Social Content Detection", Icons.Outlined.Visibility, isPro = true)
-                    SettingsItem("Inappropriate Image Detection", Icons.Outlined.Image, isPro = true)
+                    SettingsItem("Notification Monitoring", Icons.Outlined.Notifications, isPro = true) { navController.navigate("notification_settings") }
+                    SettingsItem("Social Content Detection", Icons.Outlined.Visibility, isPro = true) { navController.navigate("content_security") }
+                    SettingsItem("Inappropriate Image Detection", Icons.Outlined.Image, isPro = true) { navController.navigate("generic_detail/Inappropriate Image Detection") }
                 }
                 Spacer(modifier = Modifier.height(16.dp))
             }
