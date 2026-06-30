@@ -1,0 +1,6 @@
+{
+  "name": "Luminous Family",
+  "description": "Your Family's Digital Safety, Simplified. Create healthy digital habits and protect what matters most with intuitive tools designed for modern parents.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
